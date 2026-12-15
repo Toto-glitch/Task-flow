@@ -28,3 +28,6 @@ target-version = "py314"
 
 [tool.ruff.lint]
 extend-select = ["E501", "I"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
