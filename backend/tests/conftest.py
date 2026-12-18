@@ -2,7 +2,9 @@ from collections.abc import AsyncGenerator
 
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import AsyncSessionLocal
 from app.main import app
 
 
@@ -15,3 +17,9 @@ async def client() -> AsyncGenerator[AsyncClient]:
         base_url="http://test"
     ) as client:
         yield client
+
+
+@pytest_asyncio.fixture
+async def session() -> AsyncGenerator[AsyncSession]:
+    async with AsyncSessionLocal() as session:
+        yield session
